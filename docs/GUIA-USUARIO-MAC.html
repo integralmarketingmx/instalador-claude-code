@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Guía de instalación — entorno Claude · Mac</title>
+<style>
+body{font:16px/1.65 -apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f5f7;color:#16181d;margin:0}
+.w{max-width:760px;margin:0 auto;padding:36px 22px 70px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:34px 0 10px;padding-top:18px;border-top:1px solid #dfe2e8}
+h2:first-of-type{border-top:0;padding-top:0}
+.sub{color:#5b6270;font-size:14px;margin:0 0 26px}
+ol,ul{padding-left:22px}li{margin:7px 0}
+.paso{background:#fff;border:1px solid #dfe2e8;border-radius:10px;padding:18px 20px;margin:14px 0}
+.paso b.n{display:inline-block;background:#16181d;color:#fff;width:24px;height:24px;line-height:24px;
+  text-align:center;border-radius:50%;font-size:13px;margin-right:8px}
+.ok{background:#e5f4ea;border:1px solid #b7e0c6;border-radius:8px;padding:13px 16px;margin:16px 0}
+.aviso{background:#fdf4e0;border:1px solid #f0d99b;border-radius:8px;padding:13px 16px;margin:16px 0}
+.stop{background:#fdeceb;border:1px solid #f2bdb8;border-radius:8px;padding:13px 16px;margin:16px 0}
+code{background:#eceef2;padding:2px 6px;border-radius:4px;font-size:14px}
+table{width:100%;border-collapse:collapse;margin:14px 0;background:#fff;border:1px solid #dfe2e8;border-radius:8px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #eef0f4;font-size:14.5px;vertical-align:top}
+th{background:#f7f8fa;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:#4a5160}
+tr:last-child td{border-bottom:0}
+.pie{color:#5b6270;font-size:13.5px;margin-top:34px}
+</style>
+<div class="w">
+
+<h1>Instalación del entorno Claude</h1>
+<p class="sub">Guía para Mac</p>
+
+<p>Esta guía te lleva de punta a punta. Son unos <b>10 minutos</b> de tu atención,
+más el tiempo de descarga. No hace falta saber nada técnico.</p>
+
+<h2>Antes de empezar</h2>
+<ul>
+  <li>Tené a mano <b>tus usuarios y contraseñas de Claude y de Google</b>. Te los van a pedir al final.</li>
+  <li>Si sos administrador de tu Mac, tené también <b>la contraseña de tu Mac</b>:
+      se pide una sola vez, para instalar Google Drive.</li>
+  <li>Conectate a una red estable. Se descarga cerca de <b>1,2 GB</b>.</li>
+</ul>
+
+<div class="stop">
+  <b>Lo más importante de toda la guía:</b> macOS va a intentar bloquear el
+  instalador la primera vez. No es que el archivo esté mal: es que no está
+  firmado con un certificado de Apple, y eso cuesta dinero.
+  <br><br>Hay <b>dos formas</b> de destrabarlo, y cuál te toca depende de la
+  versión de macOS. Probá la primera; si no aparece, usá la segunda:
+  <ol>
+    <li><b>Clic derecho</b> sobre el archivo → <b>Abrir</b> → confirmá <b>Abrir</b>
+        en el aviso.</li>
+    <li>Si el menú no ofrece «Abrir», o si el aviso no te deja continuar:
+        hacé doble clic igual, dejá que salte el bloqueo, y andá a
+        <b>Ajustes del Sistema → Privacidad y seguridad</b>. Ahí abajo va a
+        aparecer una línea sobre el instalador con un botón
+        <b>«Abrir de todos modos»</b>. Pulsalo y confirmá.</li>
+  </ol>
+  Si ninguna funciona, está la salida de la Terminal, al final de esta guía.
+</div>
+
+<h2>Instalación</h2>
+
+<div class="paso">
+  <p><b class="n">1</b> Descomprimí el archivo <code>.zip</code> que te
+  pasaron y entrá en la subcarpeta <code>mac</code>.</p>
+</div>
+
+<div class="paso">
+  <p><b class="n">2</b> Abrí <code>instalar-mac.command</code> con alguna de las
+  dos formas del recuadro rojo de arriba.</p>
+  <p>Aparece un aviso preguntando si estás seguro. Confirmá. Esto solo pasa la
+  primera vez.</p>
+</div>
+
+<div class="paso">
+  <p><b class="n">3</b> Se abre la <b>Terminal</b>: una ventana con texto y sin
+  botones. Es normal, así se ve este tipo de programa.</p>
+  <p>Primero revisa qué tenés ya instalado y te muestra la lista de lo que le
+  falta. Lo que ya esté, no lo vuelve a instalar.</p>
+</div>
+
+<div class="paso">
+  <p><b class="n">4</b> Te muestra la lista y espera. Pulsá <b>Enter</b> para
+  empezar.</p>
+  <p>A partir de acá podés seguir trabajando en otras cosas, pero
+  <b>no cierres esa ventana</b>. Puede tardar entre 5 y 20 minutos.</p>
+</div>
+
+<div class="paso">
+  <p><b class="n">5</b> En algún momento puede pedirte <b>la contraseña de tu
+  Mac</b>. Es para instalar Google Drive.</p>
+  <p>Escribila y pulsá Enter. <b>No vas a ver los caracteres mientras escribís</b>
+  —ni puntos ni asteriscos—: es así a propósito, seguí escribiendo.</p>
+  <p>Si no sos administrador de tu Mac, este paso se salta solo: todo lo demás se
+  instala igual y Google Drive se lo pedís después al área de sistemas.</p>
+</div>
+
+<div class="paso">
+  <p><b class="n">6</b> Si te aparece una ventana de Apple ofreciéndote instalar
+  las <b>Herramientas de Línea de Comandos</b>, aceptá.</p>
+  <p><b>El instalador no te espera:</b> sigue de largo con todo lo demás. Cuando
+  las Herramientas terminen de instalarse, <b>volvé a ejecutar el instalador</b>
+  para completar lo que le faltó. Retoma donde estaba y no repite nada.</p>
+</div>
+
+<div class="paso">
+  <p><b class="n">7</b> Cuando termina, se abre solo un <b>reporte</b> en el
+  navegador con el resumen de todo.</p>
+</div>
+
+<div class="ok">
+  <b>Se puede interrumpir sin miedo.</b> Si cerrás la ventana a la mitad, no se
+  rompe nada. Volvé a abrirlo y sigue desde donde estaba: lo que ya instaló, lo
+  detecta y lo saltea, y lo que quedó a medias lo limpia y lo reintenta.
+</div>
+
+<h2>Los 2 pasos que tenés que hacer vos</h2>
+<p>El instalador no puede hacerlos: piden tu usuario y contraseña.</p>
+
+<div class="paso">
+  <p><b class="n">1</b> <b>Entrar en Claude Code</b></p>
+  <ol>
+    <li>Abrí <b>Spotlight</b> (la lupa, o <code>⌘</code> + barra espaciadora),
+        escribí <b>Terminal</b> y abrila.</li>
+    <li>Tiene que ser una ventana <b>nueva</b>. La del instalador no sirve.</li>
+    <li>Escribí <code>claude</code> y pulsá Enter.</li>
+    <li>Se abre el navegador. Entrá con tu cuenta de Claude y volvé a la Terminal:
+        ya te va a estar esperando.</li>
+  </ol>
+</div>
+
+<div class="paso">
+  <p><b class="n">2</b> <b>Entrar en Google Drive</b></p>
+  <ol>
+    <li>Abrí la aplicación <b>Google Drive</b> desde Spotlight.</li>
+    <li>Entrá con tu cuenta de Google.</li>
+    <li>Cuando pregunte qué carpetas querés ver, elegí <b>«Unidades compartidas»</b>.</li>
+  </ol>
+</div>
+
+<p>Listo. Ya podés usar Claude: escribí <code>claude</code> en una Terminal cada
+vez que lo necesites.</p>
+
+<h2>Qué queda instalado</h2>
+<table>
+  <tr><th>Programa</th><th>Para qué sirve</th></tr>
+  <tr><td>Claude para escritorio</td><td>La aplicación de Claude, con su ventana propia.</td></tr>
+  <tr><td>Claude Code</td><td>Claude dentro de la Terminal: trabaja con tus archivos y carpetas.</td></tr>
+  <tr><td>markitdown</td><td>Deja que Claude lea PDF, Word y Excel.</td></tr>
+  <tr><td>uv</td><td>Motor de Python que usan varias de estas herramientas.</td></tr>
+  <tr><td>rtk, gstack, bun</td><td>Herramientas técnicas avanzadas.</td></tr>
+  <tr><td>Node.js</td><td>Motor que usan el plugin caveman y GSD Core (versión 24 o superior). Sin Homebrew se instala una copia en tu perfil.</td></tr>
+  <tr><td>ripgrep</td><td>Pieza que usa rtk por debajo. Se instala con Homebrew o, si no hay, por descarga directa.</td></tr>
+  <tr><td>GSD Core</td><td>Flujo de trabajo por fases para Claude Code (planificar, ejecutar y verificar). Se usa con comandos como <code>/gsd-new-project</code> y <code>/gsd-help</code>.</td></tr>
+  <tr><td>Plugin caveman</td><td>Hace que Claude responda corto y directo: gasta menos y se lee más rápido. Para volver al modo normal, escribile «stop caveman».</td></tr>
+  <tr><td>Google Drive</td><td>Acceso a las unidades compartidas de tu empresa.</td></tr>
+  <tr><td>Tus carpetas</td><td>La estructura de trabajo, dentro de Documentos.</td></tr>
+</table>
+
+<div class="aviso">
+  Claude <b>no te va a pedir permiso para cada cosa</b>. Está configurado así a
+  propósito, para que no te interrumpa todo el tiempo. Significa que ejecuta lo
+  que le pedís directamente. Tratalo con el mismo cuidado con el que tratarías tu
+  propia sesión abierta: no le pidas nada sobre carpetas con información sensible
+  mientras estemos en pruebas, y avisale a quien te pasó el instalador cualquier cosa rara.
+  <br><br>Si en el reporte final ves un error que dice que <b>la configuración no
+  se pudo aplicar</b>, entonces esto no quedó puesto y Claude sí te va a
+  preguntar. No es grave, pero avisale a quien te pasó el instalador.
+</div>
+
+<h2>Los archivos de la carpeta, uno por uno</h2>
+<p>En la subcarpeta <code>mac</code> hay <b>dos archivos, y los dos se usan</b>:</p>
+<table>
+  <tr><th>Archivo</th><th>Qué es</th></tr>
+  <tr><td><code>instalar-mac.command</code></td>
+      <td>El instalador. Clic derecho → Abrir.</td></tr>
+  <tr><td><code>desinstalar-mac.command</code></td>
+      <td>El desinstalador. Se abre igual.</td></tr>
+</table>
+<p>La terminación <code>.command</code> quiere decir «archivo que la Terminal
+sabe ejecutar». En Windows la misma carpeta tiene cuatro archivos en vez de dos,
+porque ahí hace falta un lanzador aparte; en Mac no.</p>
+
+<h2>Si algo sale mal</h2>
+<table>
+  <tr><th>Qué ves</th><th>Qué hacer</th></tr>
+  <tr><td>«No se puede abrir porque proviene de un desarrollador no identificado»</td>
+      <td>Hiciste doble clic. Cerrá el aviso y probá con <b>clic derecho → Abrir</b>.</td></tr>
+  <tr><td>La ventana se abre y se cierra sola enseguida</td>
+      <td>Abrí la <b>Terminal</b>, escribí <code>bash</code> y un espacio,
+      <b>arrastrá</b> el archivo <code>instalar-mac.command</code> dentro de la
+      ventana, y pulsá Enter.</td></tr>
+  <tr><td>Escribo <code>claude</code> y dice <code>command not found</code></td>
+      <td>Cerrá esa Terminal y abrí una nueva. El instalador cambió una
+      configuración que solo toman las ventanas nuevas.</td></tr>
+  <tr><td>Se abrió una ventana de Apple pidiendo instalar herramientas</td>
+      <td>Aceptá, esperá a que termine, y volvé a ejecutar el instalador.</td></tr>
+  <tr><td>Google Drive no se instaló</td>
+      <td>No sos administrador de tu Mac. Todo lo demás quedó instalado igual;
+      pedile Drive al área de sistemas.</td></tr>
+  <tr><td>El antivirus lo bloquea</td>
+      <td><b>Nunca lo desactives por tu cuenta.</b> Avisale a quien te pasó el instalador y al área de sistemas.</td></tr>
+  <tr><td>Cualquier otra cosa</td>
+      <td>Mandale el reporte que se abrió en el navegador a quien te pasó el instalador. La ruta del
+      registro completo aparece al final de la ventana del instalador.</td></tr>
+</table>
+
+<h2>Para desinstalar</h2>
+<p>Clic derecho → Abrir sobre <code>desinstalar-mac.command</code>, en la misma
+carpeta. Pregunta pieza por pieza y por defecto no quita nada: tenés que
+responder que sí en cada una.</p>
+<p><b>No borra</b> tus carpetas de Documentos, tus archivos ni Google Drive. Si
+elegís quitar la configuración de Claude, vas a tener que volver a iniciar sesión
+— pero se guarda una copia por si hace falta recuperarla.</p>
+
+<p class="pie">Entorno Claude · versión 2.4.0</p>
+
+</div>

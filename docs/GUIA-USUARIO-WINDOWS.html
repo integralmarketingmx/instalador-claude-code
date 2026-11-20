@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Guía de instalación — entorno Claude</title>
+<style>
+body{font:16px/1.65 -apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f5f7;color:#16181d;margin:0}
+.w{max-width:760px;margin:0 auto;padding:36px 22px 70px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:34px 0 10px;padding-top:18px;border-top:1px solid #dfe2e8}
+h2:first-of-type{border-top:0;padding-top:0}
+.sub{color:#5b6270;font-size:14px;margin:0 0 26px}
+ol,ul{padding-left:22px}li{margin:7px 0}
+.paso{background:#fff;border:1px solid #dfe2e8;border-radius:10px;padding:18px 20px;margin:14px 0}
+.paso b.n{display:inline-block;background:#16181d;color:#fff;width:24px;height:24px;line-height:24px;
+  text-align:center;border-radius:50%;font-size:13px;margin-right:8px}
+.ok{background:#e5f4ea;border:1px solid #b7e0c6;border-radius:8px;padding:13px 16px;margin:16px 0}
+.aviso{background:#fdf4e0;border:1px solid #f0d99b;border-radius:8px;padding:13px 16px;margin:16px 0}
+.stop{background:#fdeceb;border:1px solid #f2bdb8;border-radius:8px;padding:13px 16px;margin:16px 0}
+code{background:#eceef2;padding:2px 6px;border-radius:4px;font-size:14px}
+table{width:100%;border-collapse:collapse;margin:14px 0;background:#fff;border:1px solid #dfe2e8;border-radius:8px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #eef0f4;font-size:14.5px;vertical-align:top}
+th{background:#f7f8fa;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:#4a5160}
+tr:last-child td{border-bottom:0}
+.pie{color:#5b6270;font-size:13.5px;margin-top:34px}
+</style>
+<div class="w">
+
+<h1>Instalación del entorno Claude</h1>
+<p class="sub">Guía para Windows</p>
+
+<p>Esta guía te lleva de punta a punta. Son unos <b>10 minutos</b> de tu atención,
+más el tiempo de descarga. No hace falta saber nada técnico.</p>
+
+<h2>Antes de empezar</h2>
+<ul>
+  <li>Tené a mano <b>tus usuarios y contraseñas de Claude y de Google</b>. Te los van a pedir al final.</li>
+  <li>Conectate a una red estable. Se descargan varios cientos de megas.</li>
+  <li>No hace falta ser administrador del equipo.</li>
+</ul>
+
+<div class="stop">
+  <b>Importante:</b> abrí el instalador con <b>doble clic normal</b>.
+  <br>No uses «Ejecutar como administrador». Si lo hacés y Windows te pide la
+  contraseña de otra cuenta, el programa se instalaría en el escritorio de esa
+  otra persona y no en el tuyo. El instalador lo detecta y se va a negar a
+  seguir, así que no vas a romper nada — pero perdés el viaje.
+</div>
+
+<h2>Instalación</h2>
+
+<div class="paso">
+  <p><b class="n">1</b> Abrí la carpeta del instalador y entrá en la subcarpeta
+  <code>windows</code>.</p>
+  <p>Lo habitual es abrirla desde <b>Google Drive</b>, pero da igual dónde esté:
+  funciona igual desde el Escritorio, desde Descargas o desde un pendrive.</p>
+  <p><b>Si te la pasaron como archivo ZIP:</b> extraela primero — botón derecho
+  sobre el ZIP → «Extraer todo». Abrir el <code>.bat</code> desde dentro del ZIP
+  no sirve: Windows no saca los demás archivos que el instalador necesita, y te
+  va a avisar de que faltan.</p>
+</div>
+
+<div class="paso">
+  <p><b class="n">2</b> Hacé <b>doble clic</b> en <code>INSTALAR.bat</code>.</p>
+  <p>Se abre una ventana negra con texto. Es normal: así se ve este tipo de
+  programa.</p>
+  <p>Lo primero que hace es copiarse a tu equipo («Preparando el
+  instalador…», unos segundos). Si ya lo habías ejecutado antes te va a decir
+  «Este equipo ya tiene el instalador copiado» y seguir de largo: también es
+  normal.</p>
+</div>
+
+<div class="paso">
+  <p><b class="n">3</b> Te pregunta <b>qué querés instalar</b>. Escribí el número
+  y pulsá Enter.</p>
+  <table>
+    <tr><th>Opción</th><th>Qué incluye</th></tr>
+    <tr><td><b>1 — Lo básico</b><br>~250 MB</td>
+        <td>Claude para escritorio, Claude Code, los plugins superpowers y caveman, GSD Core, Node.js, Git,
+        Python, uv, markitdown (para leer PDF y Word), Google Drive y tus
+        carpetas de trabajo.<br><b>Es la que te corresponde</b>
+        salvo que te hayan dicho otra cosa.</td></tr>
+    <tr><td><b>2 — Todo</b><br>~1,2 GB</td>
+        <td>Lo anterior más herramientas técnicas avanzadas. Solo si te lo
+        pidieron expresamente.</td></tr>
+  </table>
+  <p>Si dudás, elegí <b>1</b>. Después se puede ampliar.</p>
+</div>
+
+<div class="paso">
+  <p><b class="n">4</b> Te muestra la lista de lo que va a instalar. Pulsá
+  <b>Enter</b> para empezar.</p>
+  <p>A partir de acá podés seguir trabajando en otras cosas, pero
+  <b>no cierres esa ventana</b>. Puede tardar entre 5 y 20 minutos.</p>
+</div>
+
+<div class="paso">
+  <p><b class="n">5</b> En algún momento Windows puede pedirte permiso para
+  instalar <b>Google Drive</b>.</p>
+  <p>Si podés, aceptá. Si te pide un usuario y contraseña de administrador que no
+  tenés, pulsá <b>No</b>: todo lo demás ya quedó instalado y no se pierde. Después
+  se lo pedís al área de sistemas.</p>
+</div>
+
+<div class="paso">
+  <p><b class="n">6</b> Cuando termina, se abre solo un <b>reporte</b> en el
+  navegador con el resumen. También queda una copia en tu Escritorio.</p>
+</div>
+
+<h2>Los 2 pasos que tenés que hacer vos</h2>
+
+<p>El instalador no puede hacerlos: piden tu usuario y contraseña.</p>
+
+<div class="paso">
+  <p><b class="n">1</b> <b>Entrar en Claude Code</b></p>
+  <ol>
+    <li>Pulsá la <b>tecla Windows</b>, escribí <code>Terminal</code> y abrilo.
+      <br><b>Tiene que ser una ventana nueva.</b> La del instalador no sirve.</li>
+    <li>Escribí <code>claude</code> y pulsá Enter.</li>
+    <li>Se abre el navegador. Entrá con tu cuenta de Claude.</li>
+    <li>Volvé a la Terminal: ya te va a estar esperando.</li>
+  </ol>
+</div>
+
+<div class="paso">
+  <p><b class="n">2</b> <b>Entrar en Google Drive</b></p>
+  <ol>
+    <li>Pulsá la <b>tecla Windows</b>, escribí <code>Google Drive</code> y abrilo.</li>
+    <li>Entrá con tu cuenta de Google.</li>
+    <li>Cuando pregunte qué carpetas querés ver, elegí <b>«Unidades compartidas»</b>.</li>
+  </ol>
+</div>
+
+<div class="ok">
+  <b>Listo.</b> Ya podés usar Claude. Escribí <code>claude</code> en una Terminal
+  cada vez que lo necesites.
+</div>
+
+<h2>Qué queda instalado</h2>
+<table>
+  <tr><th>Programa</th><th>Para qué sirve</th></tr>
+  <tr><td>Claude para escritorio</td><td>La aplicación de Claude, con su ventana propia.</td></tr>
+  <tr><td>Claude Code</td><td>Claude dentro de la Terminal: trabaja con tus archivos y carpetas.</td></tr>
+  <tr><td>markitdown</td><td>Deja que Claude lea PDF, Word y Excel.</td></tr>
+  <tr><td>Python</td><td>Motor que usan varias de estas herramientas.</td></tr>
+  <tr><td>Git</td><td>Control de versiones. Lo necesitan las otras piezas.</td></tr>
+  <tr><td>Node.js</td><td>Motor que usan el plugin caveman y GSD Core (versión 24 o superior).</td></tr>
+  <tr><td>GSD Core</td><td>Flujo de trabajo por fases para Claude Code (planificar, ejecutar y verificar). Se usa con comandos como <code>/gsd-new-project</code> y <code>/gsd-help</code>.</td></tr>
+  <tr><td>Plugin caveman</td><td>Hace que Claude responda corto y directo: gasta menos y se lee más rápido. Para volver al modo normal, escribile «stop caveman».</td></tr>
+  <tr><td>Google Drive</td><td>Acceso a las unidades compartidas de tu empresa.</td></tr>
+  <tr><td>Tus carpetas</td><td>La estructura de trabajo, dentro de Documentos.</td></tr>
+</table>
+<p>Con la opción «Todo» se agregan bun, ripgrep, Playwright, rtk y
+gstack: herramientas técnicas avanzadas.</p>
+
+<div class="aviso">
+  <b>Claude no te va a pedir permiso para cada cosa.</b> Está configurado así a
+  propósito, para que no te interrumpa todo el tiempo. Significa que ejecuta lo
+  que le pedís directamente. Tratalo con el mismo cuidado con el que tratarías tu
+  propia computadora: revisá lo que le pedís, sobre todo si le pasás archivos o
+  enlaces que no conocés.
+</div>
+
+<h2>Los archivos de la carpeta, uno por uno</h2>
+<p>Al abrir la subcarpeta <code>windows</code> vas a ver cuatro archivos.
+<b>Vos solo usás dos</b>, los que están en negrita:</p>
+<table>
+  <tr><th>Archivo</th><th>Qué es</th></tr>
+  <tr><td><b><code>INSTALAR.bat</code></b></td>
+      <td>El que abrís con doble clic. Es solo un lanzador: copia el paquete a
+      tu equipo y arranca el instalador de al lado con los permisos
+      correctos.</td></tr>
+  <tr><td><code>instalar-windows.ps1</code></td>
+      <td>El instalador de verdad. <b>No lo abras.</b> Es un script de PowerShell
+      —la terminal moderna de Windows— y Windows no deja ejecutarlo con doble
+      clic: te lo abriría en el Bloc de notas. Por eso existe el
+      <code>.bat</code>.</td></tr>
+  <tr><td><b><code>DESINSTALAR.bat</code></b></td>
+      <td>Igual que el primero, pero para desinstalar.</td></tr>
+  <tr><td><code>desinstalar-windows.ps1</code></td>
+      <td>El desinstalador de verdad. Tampoco se abre a mano.</td></tr>
+</table>
+<p>La regla corta: <b>los <code>.bat</code> se abren, los <code>.ps1</code> no se
+tocan</b>. Si hacés doble clic en un <code>.ps1</code> no rompés nada — no se
+ejecuta.</p>
+
+<h2>Si algo sale mal</h2>
+<table>
+  <tr><th>Qué ves</th><th>Qué hacer</th></tr>
+  <tr><td>«A esta carpeta le faltan archivos del instalador»</td>
+      <td>Bajaste el <code>.bat</code> suelto, o lo estás abriendo desde dentro
+      de un ZIP. Descargá la carpeta <b>completa</b> desde Google Drive; si es un
+      ZIP, extraelo antes con botón derecho → «Extraer todo».</td></tr>
+  <tr><td>«No pude copiar el instalador a tu equipo»</td>
+      <td>Google Drive está desconectado o todavía sincronizando. Abrí Google
+      Drive, esperá a que termine, y volvé a intentarlo.</td></tr>
+  <tr><td>«No pude crear la carpeta de trabajo en tu equipo»</td>
+      <td>Suele ser una política de seguridad del equipo o el disco lleno.
+      Avisale a quien te pasó el instalador o al área de sistemas.</td></tr>
+  <tr><td>Habla de <code>winget</code></td>
+      <td>Es el instalador de programas de Windows. El instalador intenta
+      arreglarlo solo, por terminal. Si no puede, instala Git, Python y ripgrep
+      por descarga directa y sigue con el resto. Si algo quedó sin instalar, avisale a
+      quien te pasó el instalador.</td></tr>
+  <tr><td>«Estás ejecutando el instalador con la cuenta X»</td>
+      <td>Lo abriste como administrador. Cerrá la ventana y abrilo con doble clic
+      normal.</td></tr>
+  <tr><td>Windows dice «Windows protegió tu PC»</td>
+      <td>Clic en «Más información» → «Ejecutar de todas formas». El archivo es
+      nuestro. <b>Nunca desactives el antivirus</b>: si insiste en bloquearlo,
+      avisale a quien te pasó el instalador.</td></tr>
+  <tr><td>Escribo <code>claude</code> y dice que no existe</td>
+      <td>Cerrá esa Terminal y abrí una nueva. El instalador cambió una
+      configuración que solo toman las ventanas nuevas.</td></tr>
+  <tr><td>Cualquier otra cosa</td>
+      <td>Mandale el reporte que quedó en tu Escritorio a quien te pasó el instalador.</td></tr>
+</table>
+
+<h2>Para desinstalar</h2>
+<p>Doble clic en <code>DESINSTALAR.bat</code>, en la misma carpeta. Pregunta pieza
+por pieza y por defecto no quita nada: tenés que responder que sí en cada una.</p>
+<p><b>No borra</b> tus carpetas de Documentos, tus archivos ni Google Drive. Si
+elegís quitar la configuración de Claude, vas a tener que volver a iniciar sesión
+— pero se guarda una copia por si hace falta recuperarla.</p>
+
+<p class="pie">Entorno Claude · versión 2.4.0</p>
+
+</div>

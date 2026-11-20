@@ -1,0 +1,27 @@
+# ÁRBOL DE CARPETAS — instalador de entorno Claude
+#
+# Estas carpetas se crean en Documentos de cada usuario. Son su espacio de
+# trabajo LOCAL con Claude: no reemplazan a Google Drive, lo complementan.
+# La regla práctica: acá se trabaja, en Drive se comparte lo terminado.
+#
+# El instalador lee este archivo tal cual. Para cambiar la estructura NO hay
+# que tocar los scripts, solo este archivo.
+#
+# Reglas del formato:
+#   - Una carpeta por línea.
+#   - Usá "/" para las subcarpetas (no sangría).
+#   - Las líneas que empiezan con "#" son comentarios y se ignoran.
+#   - Las líneas vacías se ignoran.
+#   - Todo cuelga de Documentos.
+#   - Después de la ruta podés escribir " | " y una descripción: esa frase va
+#     al README.md que se crea dentro de la carpeta.
+#   - GUARDAR SIEMPRE EN UTF-8, o los acentos de las descripciones se rompen.
+#   - Evitá corchetes [ ] en los nombres de carpeta.
+
+Claude | Espacio de trabajo con Claude. Acá se trabaja; en Google Drive se comparte lo terminado.
+Claude/00 Contexto | Información de contexto para Claude: cómo trabaja tu área, qué sistemas usás, a quién reportás. Cuanto mejor esté esto, mejor trabaja Claude.
+Claude/01 Informes | Informes y documentos que genera Claude. Uno por tema y fecha.
+Claude/02 Evidencias | Capturas, logs y exportaciones que respaldan los informes. Material de respaldo: no se borra.
+Claude/03 Documentacion | Manuales, políticas y procedimientos de referencia que consultás seguido.
+Claude/04 Plantillas | Plantillas de documentos. Se copian a otra carpeta para usarlas; no se editan acá.
+Claude/99 Temporal | Archivos de trabajo descartables. Se puede vaciar en cualquier momento.
