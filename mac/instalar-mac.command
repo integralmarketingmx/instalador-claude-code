@@ -88,7 +88,7 @@ if [ "$(id -u)" = "0" ]; then
   printf 'Todo se instalaría en el perfil del administrador (/var/root) y no en el tuyo:\n'
   printf 'te quedarías sin Claude, sin carpetas y sin configuración, y el reporte diría\n'
   printf 'que salió bien.\n\n'
-  printf 'Cerrá esta ventana y abrí el instalador con doble clic normal.\n\n'
+  printf 'Cierra esta ventana y abre el instalador con doble clic normal.\n\n'
   printf 'Si lo que querías era instalar Google Drive, el instalador te va a pedir la\n'
   printf 'contraseña él solo, cuando le haga falta.\n\n'
   exit 1
@@ -248,7 +248,7 @@ done
 if [ ${#DUPLICADOS[@]} -gt 0 ]; then
   printf '\n'
   for d in ${DUPLICADOS[@]+"${DUPLICADOS[@]}"}; do aviso "DUPLICADO — $d"; done
-  aviso "El instalador NO borra nada por su cuenta. Revisá estas rutas a mano."
+  aviso "El instalador NO borra nada por su cuenta. Revisa estas rutas a mano."
 fi
 
 # -- permisos de administrador
@@ -269,7 +269,7 @@ titulo "2. Plan"
 
 quiere() { # ¿esta pieza entra en el perfil elegido?
   case "$PERFIL" in
-    # Node.js NO va acá: los hooks del plugin caveman lo ejecutan en cada sesión.
+    # Node.js NO va aquí: los hooks del plugin caveman lo ejecutan en cada sesión.
     basico) case "$1" in rtk|gstack|bun) return 1 ;; esac ;;
   esac
   return 0
@@ -305,7 +305,7 @@ if necesita git; then
   paso "git — pidiendo las Herramientas de Línea de Comandos de Apple"
   if [ "$DRY_RUN" = "0" ]; then
     xcode-select --install >>"$LOG" 2>&1
-    aviso "Se abrió la ventana de Apple. Instalá las herramientas y volvé a ejecutar este instalador."
+    aviso "Se abrió la ventana de Apple. Instala las herramientas y vuelve a ejecutar este instalador."
     anotar aviso "git" "requiere Command Line Tools de Apple (ventana abierta)"
   fi
 else
@@ -443,7 +443,7 @@ if quiere node; then
       ok "Node.js instalado ($(node --version 2>/dev/null), portátil)"; anotar ok "Node.js" "instalado ahora (portátil, en tu perfil)"
     else
       aviso "No pude dejar Node.js $NODE_MINIMO o superior: GSD Core, caveman y la prueba de Chromium de gstack pueden no funcionar"
-      info "Instalalo a mano desde https://nodejs.org/ y volvé a ejecutar este instalador."
+      info "Instálalo a mano desde https://nodejs.org/ y vuelve a ejecutar este instalador."
       anotar aviso "Node.js" "instalar a mano ($NODE_MINIMO o superior)"
     fi
   else
@@ -553,7 +553,7 @@ if necesita superpowers; then
     ok "superpowers instalado"; anotar ok "superpowers" "instalado ahora"
   else
     aviso "No pude instalar superpowers automáticamente"
-    info "Hacelo a mano: claude plugin install superpowers@claude-plugins-official"
+    info "Hazlo a mano: claude plugin install superpowers@claude-plugins-official"
     anotar aviso "superpowers" "instalar a mano"
   fi
 else
@@ -574,7 +574,7 @@ if necesita caveman; then
       ok "caveman instalado"; anotar ok "caveman" "instalado ahora"
     else
       aviso "No pude instalar caveman automáticamente"
-      info "Hacelo a mano: claude plugin install caveman@caveman"
+      info "Hazlo a mano: claude plugin install caveman@caveman"
       anotar aviso "caveman" "instalar a mano"
     fi
   fi
@@ -592,7 +592,7 @@ if necesita gsd; then
     anotar aviso "GSD Core" "falta Node.js"
   elif [ "$DRY_RUN" = "0" ] && ! node_suficiente; then
     aviso "GSD Core necesita Node.js $NODE_MINIMO o superior (hay $(node --version 2>/dev/null))"
-    info "Actualizá Node.js y volvé a ejecutar este instalador."
+    info "Actualiza Node.js y vuelve a ejecutar este instalador."
     anotar aviso "GSD Core" "Node.js demasiado viejo"
   else
     paso "instalando GSD Core"
@@ -601,7 +601,7 @@ if necesita gsd; then
       ok "GSD Core instalado"; anotar ok "GSD Core" "instalado ahora"
     else
       aviso "No pude confirmar la instalación de GSD Core"
-      info "Hacelo a mano: npx @opengsd/gsd-core@latest --claude --global"
+      info "Hazlo a mano: npx @opengsd/gsd-core@latest --claude --global"
       anotar aviso "GSD Core" "instalar a mano"
     fi
   fi
@@ -631,7 +631,7 @@ if quiere gstack; then
           anotar ok "gstack" "instalado ahora"
         else
           aviso "gstack se descargó pero su instalador falló"
-          info "Probá a mano: cd ~/.claude/skills/gstack && ./setup"
+          info "Prueba a mano: cd ~/.claude/skills/gstack && ./setup"
           anotar aviso "gstack" "descargado, setup falló"
         fi
       else
@@ -657,7 +657,7 @@ if quiere gstack && [ "$DRY_RUN" = "0" ] && [ -d "$GSTACK_DIR" ] && hay bun; the
       ok "Chromium instalado"; anotar ok "Playwright" "instalado ahora"
     else
       aviso "No pude instalar Chromium: la navegación de gstack no va a funcionar"
-      info "Probá a mano: cd ~/.claude/skills/gstack && bunx playwright install chromium"
+      info "Prueba a mano: cd ~/.claude/skills/gstack && bunx playwright install chromium"
       anotar aviso "Playwright" "falló la descarga"
     fi
   fi
@@ -685,8 +685,8 @@ elif [ ! -f "$PLANTILLA" ]; then
 elif ! asegurar_python; then
   error "Sin python3 no puedo aplicar la configuración de Claude"
   info "Sin esto, Claude Code te va a pedir permiso para cada acción y el plugin"
-  info "superpowers no queda activado. Instalá las Herramientas de Línea de"
-  info "Comandos de Apple (xcode-select --install) y volvé a ejecutar el instalador."
+  info "superpowers no queda activado. Instala las Herramientas de Línea de"
+  info "Comandos de Apple (xcode-select --install) y vuelve a ejecutar el instalador."
   anotar error "configuración" "falta python3: la configuración NO se aplicó"
 else
   mkdir -p "$HOME/.claude"
@@ -756,7 +756,7 @@ for POLITICA in "/Library/Application Support/ClaudeCode/managed-settings.json" 
 done
 
 # --- Pre-aceptar el diálogo de confianza por carpeta.
-# El modo bypassPermissions NO salta el "¿confiás en los archivos de esta
+# El modo bypassPermissions NO salta el "¿confías en los archivos de esta
 # carpeta?": aparece igual la primera vez en cada carpeta nueva. Se pre-acepta
 # para Documentos y para cada raíz de carpetas.txt, igual que en Windows.
 # OJO: ~/.claude.json guarda además la sesión y los MCP. Se fusiona con respaldo,
@@ -766,7 +766,7 @@ if [ "$DRY_RUN" = "1" ]; then
   info "[simulación] pre-aceptar el diálogo de confianza en ~/.claude.json"
 elif ! asegurar_python; then
   error "Sin python3 no puedo pre-aceptar el diálogo de confianza"
-  info "Claude te va a preguntar si confiás en cada carpeta la primera vez."
+  info "Claude te va a preguntar si confías en cada carpeta la primera vez."
   anotar error "confianza" "falta python3: no se pre-aceptó"
 else
   RAICES_TMP="$(mktemp)"
@@ -877,7 +877,7 @@ titulo "9. Google Drive"
 
 if [ "$TIENE_ADMIN" = "0" ]; then
   aviso "Sin permisos de administrador no se puede instalar Google Drive"
-  info "Pedíselo al área de sistemas, o instalalo desde https://www.google.com/drive/download/"
+  info "Pídeselo al área de sistemas, o instálalo desde https://www.google.com/drive/download/"
   anotar aviso "Google Drive" "omitido: el usuario no es administrador"
 elif ! necesita gdrive; then
   ok "Google Drive ya está instalado"
@@ -912,7 +912,7 @@ else
     fi
   else
     error "No pude descargar Google Drive"
-    info "Descargalo a mano desde https://www.google.com/drive/download/"
+    info "Descárgalo a mano desde https://www.google.com/drive/download/"
     anotar error "Google Drive" "falló la descarga"
   fi
 fi
@@ -998,8 +998,8 @@ HTMLCAB
     cat <<HTMLPIE
 <div class="caja"><b>Qué falta hacer a mano</b>
 <ol>
-<li><b>Iniciar sesión en Claude Code</b>: abrí la Terminal, escribí <code>claude</code> y seguí el navegador. Hace falta una cuenta con suscripción activa.</li>
-<li><b>Iniciar sesión en Google Drive</b>: abrí la aplicación y entrá con tu cuenta de Google.</li>
+<li><b>Iniciar sesión en Claude Code</b>: abre la Terminal, escribe <code>claude</code> y sigue el navegador. Hace falta una cuenta con suscripción activa.</li>
+<li><b>Iniciar sesión en Google Drive</b>: abre la aplicación y entra con tu cuenta de Google.</li>
 <li><b>Reiniciar la Terminal</b> para que el PATH nuevo tome efecto.</li>
 </ol></div>
 <p class="sub">Log completo: <code>$LOG</code><br>Instalador versión $VERSION_INSTALADOR (beta)</p>
@@ -1015,15 +1015,15 @@ if [ "$DRY_RUN" = "1" ]; then
 elif [ "$FALLOS" -eq 0 ]; then
   printf '%s%s✓ Instalación terminada.%s\n' "$NEG" "$VER" "$R"
 else
-  printf '%s%s! Terminado con %s problema(s).%s Mirá el reporte.\n' "$NEG" "$AMA" "$FALLOS" "$R"
+  printf '%s%s! Terminado con %s problema(s).%s Mira el reporte.\n' "$NEG" "$AMA" "$FALLOS" "$R"
 fi
 
 cat <<CIERRE
 
 ${NEG}Falta hacer a mano:${R}
-  1. Abrí la Terminal y escribí ${NEG}claude${R} para iniciar sesión.
-  2. Abrí Google Drive e iniciá sesión con tu cuenta de Google.
-  3. Cerrá y volvé a abrir la Terminal (para el PATH).
+  1. Abre la Terminal y escribe ${NEG}claude${R} para iniciar sesión.
+  2. Abre Google Drive e inicia sesión con tu cuenta de Google.
+  3. Cierra y vuelve a abrir la Terminal (para el PATH).
 
 Log:     $LOG
 CIERRE

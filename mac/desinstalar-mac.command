@@ -47,7 +47,7 @@ else
   # --todo no puede ser un atajo silencioso: pide escribir BORRAR, igual que el
   # desinstalador de Windows.
   printf '%s--todo quita TODAS las piezas sin preguntar una por una.%s\n\n' "$AMA" "$R"
-  printf 'Escribí %sBORRAR%s (en mayúsculas) y pulsá Enter para confirmar: ' "$NEG" "$R"
+  printf 'Escribe %sBORRAR%s (en mayúsculas) y pulsa Enter para confirmar: ' "$NEG" "$R"
   read -r _conf
   if [ "$_conf" != "BORRAR" ]; then
     printf '\nNo se hizo nada.\n\n'
@@ -81,7 +81,7 @@ if command -v rtk >/dev/null 2>&1; then
     rm -rf "$HOME/.rtk" >>"$LOG" 2>&1
     hash -r 2>/dev/null || true
     if command -v rtk >/dev/null 2>&1; then
-      aviso "rtk sigue respondiendo desde $(command -v rtk): quitalo a mano"
+      aviso "rtk sigue respondiendo desde $(command -v rtk): quítalo a mano"
     else
       ok "rtk eliminado"
     fi
@@ -124,11 +124,11 @@ PYHOOK
           ok "enganche de rtk quitado de settings.json"
         else
           aviso "No pude quitar el enganche de rtk de settings.json"
-          info "Quitá a mano el bloque PreToolUse con 'rtk hook claude', o Claude Code va a fallar en cada comando."
+          info "Quita a mano el bloque PreToolUse con 'rtk hook claude', o Claude Code va a fallar en cada comando."
         fi
       else
         aviso "Sin python3 no puedo quitar el enganche de rtk de settings.json"
-        info "Quitalo a mano o Claude Code va a fallar en todos los comandos de Bash."
+        info "Quítalo a mano o Claude Code va a fallar en todos los comandos de Bash."
       fi
     fi
   else info "rtk: se deja"; fi
@@ -147,14 +147,14 @@ else info "markitdown no estaba"; fi
 # ahí da un falso positivo permanente.
 if [ -f "$HOME/.claude/plugins/installed_plugins.json" ] && grep -q 'superpowers@' "$HOME/.claude/plugins/installed_plugins.json" 2>/dev/null; then
   if preguntar "el plugin superpowers"; then
-    claude plugin uninstall superpowers@claude-plugins-official >>"$LOG" 2>&1 && ok "superpowers eliminado" || aviso "quitalo con: claude plugin uninstall superpowers@claude-plugins-official"
+    claude plugin uninstall superpowers@claude-plugins-official >>"$LOG" 2>&1 && ok "superpowers eliminado" || aviso "quítalo con: claude plugin uninstall superpowers@claude-plugins-official"
   else info "superpowers: se deja"; fi
 fi
 
 # -- plugin caveman
 if [ -f "$HOME/.claude/plugins/installed_plugins.json" ] && grep -q 'caveman@' "$HOME/.claude/plugins/installed_plugins.json" 2>/dev/null; then
   if preguntar "el plugin caveman"; then
-    claude plugin uninstall caveman@caveman >>"$LOG" 2>&1 && ok "caveman eliminado" || aviso "quitalo con: claude plugin uninstall caveman@caveman"
+    claude plugin uninstall caveman@caveman >>"$LOG" 2>&1 && ok "caveman eliminado" || aviso "quítalo con: claude plugin uninstall caveman@caveman"
   else info "caveman: se deja"; fi
 fi
 
@@ -162,7 +162,7 @@ fi
 if [ -f "$HOME/.claude/gsd-file-manifest.json" ]; then
   if preguntar "GSD Core"; then
     if hay npx; then
-      npx --yes @opengsd/gsd-core@latest --claude --global --uninstall >>"$LOG" 2>&1 && ok "GSD Core eliminado" || aviso "quitalo con: npx @opengsd/gsd-core@latest --claude --global --uninstall"
+      npx --yes @opengsd/gsd-core@latest --claude --global --uninstall >>"$LOG" 2>&1 && ok "GSD Core eliminado" || aviso "quítalo con: npx @opengsd/gsd-core@latest --claude --global --uninstall"
     else
       aviso "No encuentro npx: no puedo quitar GSD Core"
     fi
@@ -184,7 +184,7 @@ if command -v claude >/dev/null 2>&1; then
     rm -f "$HOME/.local/bin/claude" >>"$LOG" 2>&1
     hash -r 2>/dev/null || true
     if command -v claude >/dev/null 2>&1; then
-      aviso "claude sigue respondiendo desde $(command -v claude): quitalo a mano"
+      aviso "claude sigue respondiendo desde $(command -v claude): quítalo a mano"
     else
       ok "Claude Code eliminado del PATH"
     fi

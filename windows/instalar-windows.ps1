@@ -3,7 +3,7 @@
 #  Instalador de entorno Claude (Windows)
 #  v2 - 2026-08-28
 #
-#  No ejecutes este archivo directamente: usá INSTALAR.bat (doble clic).
+#  No ejecutes este archivo directamente: usa INSTALAR.bat (doble clic).
 #
 #  Parámetros:
 #    -Perfil basico|completo   qué se instala (si no, se pregunta en pantalla)
@@ -16,7 +16,7 @@
 #
 #  1. NUNCA uses -Path con una ruta variable. La ruta del paquete contiene
 #     corchetes (por ejemplo "[ Proyectos ]") y los cmdlets del proveedor
-#     FileSystem los interpretan como comodín. Usá -LiteralPath o los
+#     FileSystem los interpretan como comodín. Usa -LiteralPath o los
 #     helpers ExisteRuta / LeerTexto / LeerLineas / EscribirTexto.
 #
 #  2. NUNCA le pongas a un parámetro de función el mismo nombre que a una
@@ -24,7 +24,7 @@
 #     distingue y el parámetro tapa la variable. Así se rompió la v1
 #     ($detalle tapaba $Detalle).
 #
-#  3. NUNCA hagas 2>&1 sobre un ejecutable nativo. Usá CorrerNativo, que
+#  3. NUNCA hagas 2>&1 sobre un ejecutable nativo. Usa CorrerNativo, que
 #     redirige a archivo. Con $ErrorActionPreference='Stop', el 2>&1 sobre
 #     un nativo genera NativeCommandError y aborta el script.
 #
@@ -87,7 +87,7 @@ function Registrar($t) {
 # --------------------------------------------------------------- codificación
 # Para que los acentos salgan bien en cmd.exe y en Windows Terminal.
 # Este archivo está guardado en UTF-8 CON BOM: es el único encoding que
-# PowerShell 5.1 y PowerShell 7 leen igual. Si lo guardás sin BOM, PS 5.1 lo
+# PowerShell 5.1 y PowerShell 7 leen igual. Si lo guardas sin BOM, PS 5.1 lo
 # interpreta como Windows-1252 y los acentos salen rotos.
 $EncodingPrevio = $null
 try {
@@ -441,7 +441,7 @@ if (-not $HayWinget) {
             # distintos.
             Aviso 'winget no responde: pruebo instalar Git, Python y ripgrep por descarga directa'
             Nota 'Para arreglar winget por terminal: Install-Module Microsoft.WinGet.Client -Scope CurrentUser ; Repair-WinGetPackageManager -Latest -Force'
-            Nota 'Si el equipo bloquea PowerShell Gallery o GitHub, pedile al área de sistemas que los habilite: sin winget no se instalan Git, Python ni ripgrep por esta vía.'
+            Nota 'Si el equipo bloquea PowerShell Gallery o GitHub, pídele al área de sistemas que los habilite: sin winget no se instalan Git, Python ni ripgrep por esta vía.'
             Anotar 'aviso' 'winget' 'no responde: varias piezas no se pueden instalar'
         }
     }
@@ -499,7 +499,7 @@ trap {
     Registrar "  traza: $($_.ScriptStackTrace)"
     Write-Host ''
     Write-Host '  [X]  Algo salió mal y el instalador tuvo que parar.' -ForegroundColor Red
-    Write-Host "       Mandale este archivo a quien te pasó el instalador:" -ForegroundColor Red
+    Write-Host "       Mándale este archivo a quien te pasó el instalador:" -ForegroundColor Red
     Write-Host "       $Log" -ForegroundColor Red
     Write-Host ''
     RestaurarConsola
@@ -536,9 +536,9 @@ if ($EsAdmin -and $duenoSesion -and ($duenoSesion -ne $yoAhora)) {
     Write-Host "  y no en el de $duenoSesion. No serviría de nada."
     Write-Host ''
     Write-Host '  Qué hacer:'
-    Write-Host '    1. Cerrá esta ventana.'
-    Write-Host '    2. Hacé DOBLE CLIC en INSTALAR.bat (sin clic derecho).'
-    Write-Host '    3. Si Windows pide permisos en algún momento, aceptalos.'
+    Write-Host '    1. Cierra esta ventana.'
+    Write-Host '    2. Haz DOBLE CLIC en INSTALAR.bat (sin clic derecho).'
+    Write-Host '    3. Si Windows pide permisos en algún momento, acéptalos.'
     Write-Host ''
     Registrar "ABORTADO: elevado como '$yoAhora' con sesión de '$duenoSesion'"
     RestaurarConsola
@@ -558,7 +558,7 @@ try {
         Unblock-File -ErrorAction SilentlyContinue
 } catch { }
 
-# Comprobación de integridad del paquete: mejor fallar acá que a mitad de camino.
+# Comprobación de integridad del paquete: mejor fallar aquí que a mitad de camino.
 $faltantes = @()
 foreach ($f in @($ArchivoCarpetas, $Plantilla)) { if (-not (ExisteRuta $f)) { $faltantes += $f } }
 if ($faltantes.Count -gt 0) {
@@ -566,8 +566,8 @@ if ($faltantes.Count -gt 0) {
     Write-Host '  [X]  El paquete del instalador está incompleto.' -ForegroundColor Red
     foreach ($f in $faltantes) { Write-Host "       Falta: $f" -ForegroundColor Red }
     Write-Host ''
-    Write-Host '       Descargá otra vez la carpeta completa desde Google Drive'
-    Write-Host '       y volvé a intentarlo. Si sigue igual, avisale a quien te pasó el instalador.'
+    Write-Host '       Descarga otra vez la carpeta completa desde Google Drive'
+    Write-Host '       y vuelve a intentarlo. Si sigue igual, avísale a quien te pasó el instalador.'
     Write-Host ''
     Registrar "ABORTADO: paquete incompleto ($($faltantes -join ', '))"
     RestaurarConsola
@@ -785,7 +785,7 @@ $Duplicados = BuscarDuplicados
 if ($Duplicados.Count -gt 0) {
     Write-Host ''
     foreach ($d in $Duplicados) { Aviso "DUPLICADO - $d" }
-    Nota 'El instalador no borra nada por su cuenta. Revisá esas rutas a mano.'
+    Nota 'El instalador no borra nada por su cuenta. Revisa esas rutas a mano.'
 }
 
 if ($Diagnostico) {
@@ -803,7 +803,7 @@ if (-not $Perfil) {
         $Perfil = 'basico'
     } else {
         Write-Host ''
-        Write-Host '  ¿Qué querés instalar?' -ForegroundColor White
+        Write-Host '  ¿Qué quieres instalar?' -ForegroundColor White
         Write-Host ''
         Write-Host '    1) Lo básico  - Claude para escritorio, Claude Code, Python,'
         Write-Host '                    Node.js, markitdown (para leer PDF y Word),'
@@ -812,10 +812,10 @@ if (-not $Perfil) {
         Write-Host ''
         Write-Host '    2) Todo       - lo anterior más las herramientas técnicas'
         Write-Host '                    (bun, ripgrep, Playwright, rtk, gstack).'
-        Write-Host '                    Descarga cerca de 1,2 GB. Elegí esta opción solo'
+        Write-Host '                    Descarga cerca de 1,2 GB. Elige esta opción solo'
         Write-Host '                    si te lo pidieron expresamente.'
         Write-Host ''
-        $elec = Read-Host '  Escribí 1 o 2 y pulsá Enter [1]'
+        $elec = Read-Host '  Escribe 1 o 2 y pulsa Enter [1]'
         $Perfil = if ($elec.Trim() -eq '2') { 'completo' } else { 'basico' }
     }
 }
@@ -838,8 +838,8 @@ $TodasLasPiezas = @('git','claude','node','python','uv','rg','bun','playwright',
                     'rtk','markitdown','superpowers','caveman','gsd','gstack','claude_app','gdrive','carpetas')
 
 # Lo que se salta el perfil básico: herramientas técnicas pesadas.
-# playwright va acá porque necesita Node y descarga navegadores (~150 MB).
-# Node.js NO va acá: los hooks del plugin caveman lo ejecutan en cada sesión.
+# playwright va aquí porque necesita Node y descarga navegadores (~150 MB).
+# Node.js NO va aquí: los hooks del plugin caveman lo ejecutan en cada sesión.
 $SoloCompleto = @('rg','bun','playwright','rtk','gstack')
 
 function Quiere($p) {
@@ -872,7 +872,7 @@ if ($Pendientes.Count -eq 0) {
     Write-Host '  Nada de esto borra ni modifica archivos tuyos.' -ForegroundColor Gray
     if (-not $Si -and -not $DryRun) {
         Write-Host ''
-        $r = Read-Host '  Pulsá Enter para empezar, o escribí no y Enter para salir'
+        $r = Read-Host '  Pulsa Enter para empezar, o escribe no y Enter para salir'
         if ($r.Trim() -match '^(n|no)$') {
             Write-Host ''
             Write-Host '  Listo, no se instaló nada.' -ForegroundColor White
@@ -882,7 +882,7 @@ if ($Pendientes.Count -eq 0) {
         }
         Write-Host ''
         Write-Host '  Esto puede tardar entre 5 y 20 minutos según tu conexión.' -ForegroundColor Gray
-        Write-Host '  Podés seguir trabajando, pero no cierres esta ventana.'    -ForegroundColor Gray
+        Write-Host '  Puedes seguir trabajando, pero no cierres esta ventana.'    -ForegroundColor Gray
     }
 }
 
@@ -1019,7 +1019,7 @@ if (Necesita 'git') {
         Ok 'Git instalado'; Anotar 'ok' 'Git' $viaGit
     } else {
         Fallo 'No pude instalar Git'
-        Nota 'Instalalo a mano desde https://git-scm.com/download/win'
+        Nota 'Instálalo a mano desde https://git-scm.com/download/win'
         Anotar 'error' 'Git' 'instalar a mano'
     }
 } else { Ok "Git ya está ($($script:Detalle['git']))"; Anotar 'ok' 'Git' $script:Detalle['git'] }
@@ -1030,7 +1030,7 @@ Titulo '4. Claude Code'
 function InstalarClaudeDirecto {
     <#
       Plan B sin script remoto ni winget: lo mismo que hace install.ps1, pero
-      desde acá. Baja el binario de downloads.claude.ai, verifica el SHA-256
+      desde aquí. Baja el binario de downloads.claude.ai, verifica el SHA-256
       del manifiesto y ejecuta 'claude.exe install', que deja el lanzador en
       ~\.local\bin.
     #>
@@ -1078,7 +1078,7 @@ if (Necesita 'claude') {
         Ok 'Claude Code instalado (winget)'; Anotar 'ok' 'Claude Code' 'instalado ahora (winget)'
     } else {
         Fallo 'No pude instalar Claude Code'
-        Nota 'Es la pieza principal: avisale a quien te pasó el instalador antes de seguir.'
+        Nota 'Es la pieza principal: avísale a quien te pasó el instalador antes de seguir.'
         Anotar 'error' 'Claude Code' 'fallo la instalación'
     }
 } else {
@@ -1105,7 +1105,7 @@ if (Necesita 'claude') {
                 Anotar 'ok' 'Claude Code' 'migrado de npm a nativo'
             } else {
                 Aviso 'No pude confirmar la migración de Claude Code a nativo'
-                Nota  'Hacelo a mano: abrí una terminal nueva y escribí  claude install'
+                Nota  'Hazlo a mano: abre una terminal nueva y escribe  claude install'
                 Anotar 'aviso' 'Claude Code' 'migrar a nativo a mano'
             }
         }
@@ -1184,7 +1184,7 @@ if ((Quiere 'node') -and (Necesita 'node')) {
         Anotar 'ok' 'Node.js' $viaNode
     } else {
         Aviso 'No pude dejar Node.js 24 o superior: GSD Core, caveman y gstack pueden no funcionar'
-        Nota 'Instalalo a mano desde https://nodejs.org/ y volvé a ejecutar el instalador.'
+        Nota 'Instálalo a mano desde https://nodejs.org/ y vuelve a ejecutar el instalador.'
         Anotar 'aviso' 'Node.js' 'instalar a mano (24 o superior)'
     }
 } elseif (Quiere 'node') { Ok "Node.js ya está ($($script:Detalle['node']))"; Anotar 'ok' 'Node.js' $script:Detalle['node'] }
@@ -1209,8 +1209,8 @@ if (Necesita 'python') {
         Ok "Python instalado ($(VersionPython))"; Anotar 'ok' 'Python' 'instalado ahora'
     } else {
         Aviso 'No pude instalar Python'
-        Nota 'Instalalo a mano desde https://www.python.org/downloads/windows/'
-        Nota 'Marcá la casilla "Add python.exe to PATH" en la primera pantalla.'
+        Nota 'Instálalo a mano desde https://www.python.org/downloads/windows/'
+        Nota 'Marca la casilla "Add python.exe to PATH" en la primera pantalla.'
         Anotar 'aviso' 'Python' 'instalar a mano'
     }
 } else { Ok "Python ya está ($($script:Detalle['python']))"; Anotar 'ok' 'Python' $script:Detalle['python'] }
@@ -1264,7 +1264,7 @@ if ((Quiere 'playwright') -and (Necesita 'playwright')) {
             Anotar 'ok' 'Playwright' 'instalado ahora (chromium)'
         } else {
             Aviso 'No pude confirmar la instalación de Playwright'
-            Nota 'Hacelo a mano: npm install -g playwright  y después  playwright install chromium'
+            Nota 'Hazlo a mano: npm install -g playwright  y después  playwright install chromium'
             Anotar 'aviso' 'Playwright' 'instalar a mano'
         }
     } else {
@@ -1512,7 +1512,7 @@ if (Necesita 'gsd') {
         Anotar 'aviso' 'GSD Core' 'falta Node.js'
     } elseif (-not $DryRun -and -not (NodeSuficiente)) {
         Aviso "GSD Core necesita Node.js $NodeMinimo o superior (hay $(VersionDe node '--version'))"
-        Nota 'Actualizá Node.js y volvé a ejecutar el instalador.'
+        Nota 'Actualiza Node.js y vuelve a ejecutar el instalador.'
         Anotar 'aviso' 'GSD Core' 'Node.js demasiado viejo'
     } else {
         Paso 'instalando GSD Core'
@@ -1584,12 +1584,12 @@ if ((Quiere 'gstack') -and (Necesita 'gstack')) {
                     # Con \" la cadena se cortaba, el && quedaba suelto y
                     # PowerShell 5.1 rechazaba el ARCHIVO ENTERO al parsearlo:
                     # en la 2.1.0 el instalador no ejecutaba ni una línea.
-                    Nota "Ejecutalo a mano: bash -lc `"cd '$rutaUnix' && ./setup --host claude`""
+                    Nota "Ejecútalo a mano: bash -lc `"cd '$rutaUnix' && ./setup --host claude`""
                     Anotar 'aviso' 'gstack' 'setup incompleto'
                 }
             } else {
                 Aviso 'gstack se descargó, pero falta el bash de Git para instalarlo'
-                Nota 'Instalá Git para Windows y ejecutá: bash ~/.claude/skills/gstack/setup'
+                Nota 'Instala Git para Windows y ejecuta: bash ~/.claude/skills/gstack/setup'
                 Anotar 'aviso' 'gstack' 'falta el bash de Git'
             }
         } else {
@@ -1676,7 +1676,7 @@ if ($lineas.Count -eq 0) {
         }
     }
     if ($conError -gt 0) {
-        Aviso "$creadas creadas · $yaEstaban ya estaban · $conError NO se pudieron crear (mirá el log)"
+        Aviso "$creadas creadas · $yaEstaban ya estaban · $conError NO se pudieron crear (mira el log)"
         Nota "en $Documentos"
         Anotar 'aviso' 'Carpetas' "$creadas creadas, $yaEstaban ya estaban, $conError con error"
     } else {
@@ -1686,7 +1686,7 @@ if ($lineas.Count -eq 0) {
     }
 
     # --- confianza de carpetas ---------------------------------------------
-    # El diálogo "¿confiás en los archivos de esta carpeta?" NO lo salta el
+    # El diálogo "¿confías en los archivos de esta carpeta?" NO lo salta el
     # modo bypassPermissions: aparece igual la primera vez que se abre Claude
     # en una carpeta nueva. Lo pre-aceptamos para las carpetas de trabajo.
     #
@@ -1735,7 +1735,7 @@ if ($lineas.Count -eq 0) {
             } else {
                 Ok 'Las carpetas ya estaban marcadas como de confianza'
             }
-        } 'La primera vez que abras Claude te va a preguntar si confiás en la carpeta: respondé que sí.')
+        } 'La primera vez que abras Claude te va a preguntar si confías en la carpeta: responde que sí.')
     }
 }
 
@@ -1754,8 +1754,8 @@ if (-not (Necesita 'gdrive')) {
     Write-Host ''
     Write-Host '  Google Drive necesita permisos de administrador.' -ForegroundColor Yellow
     Write-Host '  Va a aparecer una ventana de Windows pidiendo permiso.'
-    Write-Host '  Si te pide usuario y contraseña de administrador y no los tenés,'
-    Write-Host '  pulsá "No": todo lo demás ya está instalado y no se pierde.'
+    Write-Host '  Si te pide usuario y contraseña de administrador y no los tienes,'
+    Write-Host '  pulsa "No": todo lo demás ya está instalado y no se pierde.'
     Write-Host ''
 
     # La descarga se hace SIN privilegios (no hace falta) y solo el instalador
@@ -1849,7 +1849,7 @@ public static extern IntPtr SendMessageTimeout(IntPtr hWnd, uint Msg, UIntPtr wP
         Ok 'PATH actualizado'
         Anotar 'ok' 'PATH' "añadido $($aAgregar -join ', ')"
     }
-} 'Añadí a mano al PATH: %USERPROFILE%\.local\bin')
+} 'Añade a mano al PATH: %USERPROFILE%\.local\bin')
 
 # ================================================= 13. VERIFICACIÓN FINAL ===
 Titulo '13. Verificación final'
@@ -1878,22 +1878,16 @@ if (-not $DryRun) {
 }
 
 # Comprobación estructural del modo de permisos: que quedó escrito de verdad.
-# Las dos claves son necesarias. Sin skipDangerousModePermissionPrompt, la
-# primera sesión muestra un diálogo bloqueante y Claude Code sale si se declina.
+# Por defecto es acceptEdits: las ediciones se aceptan y los comandos piden permiso.
 if (-not $DryRun) {
     try {
         $sj = (LeerTexto $Ajustes) | ConvertFrom-Json -ErrorAction Stop
-        $modo    = $sj.permissions.defaultMode
-        $sinAviso = ($sj.skipDangerousModePermissionPrompt -eq $true)
-        if ($modo -eq 'bypassPermissions' -and $sinAviso) {
-            Ok 'Claude Code queda sin pedir permisos'
-            Anotar 'ok' 'Permisos' 'bypassPermissions, sin diálogo inicial'
-        } elseif ($modo -eq 'bypassPermissions') {
-            Aviso 'Modo sin permisos activo, pero falta saltar el diálogo inicial'
-            Nota  'La primera vez que abras Claude te va a pedir que aceptes el modo.'
-            Anotar 'aviso' 'Permisos' 'falta skipDangerousModePermissionPrompt'
+        $modo = $sj.permissions.defaultMode
+        if ($modo -eq 'acceptEdits') {
+            Ok 'Claude Code acepta ediciones y pide permiso para ejecutar comandos'
+            Anotar 'ok' 'Permisos' 'acceptEdits'
         } else {
-            Aviso "El modo de permisos quedó en '$modo', no en bypassPermissions"
+            Aviso "El modo de permisos quedó en '$modo', no en acceptEdits"
             Anotar 'aviso' 'Permisos' "quedó en '$modo'"
         }
     } catch {
@@ -1924,7 +1918,7 @@ if (-not $DryRun) {
         }) -join "`r`n"
 
         if ($script:Fallos -gt 0) {
-            $veredicto = "<div class=""banda mal"">Hubo $($script:Fallos) error(es). Mandale este reporte a quien te pasó el instalador.</div>"
+            $veredicto = "<div class=""banda mal"">Hubo $($script:Fallos) error(es). Mándale este reporte a quien te pasó el instalador.</div>"
         } elseif ($script:Avisos -gt 0) {
             $veredicto = "<div class=""banda regular"">Terminado con $($script:Avisos) aviso(s). Se puede usar igual.</div>"
         } else {
@@ -1968,8 +1962,8 @@ $filas
 $bloqueDup
 <div class="caja"><b>Qué falta hacer a mano</b>
 <ol>
-<li><b>Entrar en Claude Code.</b> Abrí una terminal <b>nueva</b> (tecla Windows, escribí "Terminal"), escribí <code>claude</code> y seguí los pasos del navegador. Hace falta una cuenta de Claude con suscripción activa.</li>
-<li><b>Entrar en Google Drive.</b> Abrí la aplicación y entrá con tu cuenta de Google. Cuando pregunte qué carpetas ver, elegí "Unidades compartidas".</li>
+<li><b>Entrar en Claude Code.</b> Abre una terminal <b>nueva</b> (tecla Windows, escribe "Terminal"), escribe <code>claude</code> y sigue los pasos del navegador. Hace falta una cuenta de Claude con suscripción activa.</li>
+<li><b>Entrar en Google Drive.</b> Abre la aplicación y entra con tu cuenta de Google. Cuando pregunte qué carpetas ver, elige "Unidades compartidas".</li>
 </ol></div>
 <p class="sub">Log completo: <a href="$(EscHtml $logHref)"><code>$(EscHtml $Log)</code></a><br>
 Instalador versión $VersionInstalador</p>
@@ -2021,28 +2015,28 @@ if ($DryRun) {
     Write-Host '  Listo. El entorno quedó instalado.' -ForegroundColor Green
 } else {
     Write-Host "  Terminado, pero hubo $($script:Fallos) problema(s)." -ForegroundColor Yellow
-    Write-Host '  Mirá el reporte que se abrió en el navegador.' -ForegroundColor Yellow
+    Write-Host '  Mira el reporte que se abrió en el navegador.' -ForegroundColor Yellow
 }
 
 if (-not $DryRun) {
     Write-Host ''
-    Write-Host '  TE FALTAN 2 COSAS, Y LAS TENÉS QUE HACER VOS' -ForegroundColor White
+    Write-Host '  TE FALTAN 2 COSAS, Y LAS TIENES QUE HACER TÚ' -ForegroundColor White
     Write-Host '  (el instalador no puede: piden tu usuario y contraseña)' -ForegroundColor Gray
     Write-Host ''
     Write-Host '  1) Entrar en Claude Code'
-    Write-Host '     · Pulsá la tecla Windows, escribí "Terminal" y abrilo.'
-    Write-Host '       Tiene que ser una ventana NUEVA: esta de acá no sirve,'
+    Write-Host '     · Pulsa la tecla Windows, escribe "Terminal" y ábrelo.'
+    Write-Host '       Tiene que ser una ventana NUEVA: esta de aquí no sirve,'
     Write-Host '       porque el PATH cambió mientras instalábamos.'
-    Write-Host '     · Escribí:  claude   y pulsá Enter.'
-    Write-Host '     · Se abre el navegador. Entrá con tu cuenta de Claude y volvé'
+    Write-Host '     · Escribe:  claude   y pulsa Enter.'
+    Write-Host '     · Se abre el navegador. Entra con tu cuenta de Claude y vuelve'
     Write-Host '       a la ventana de la Terminal.'
     Write-Host ''
     Write-Host '  2) Entrar en Google Drive'
-    Write-Host '     · Pulsá la tecla Windows, escribí "Google Drive" y abrilo.'
-    Write-Host '     · Entrá con tu cuenta de Google.'
-    Write-Host '     · Cuando pregunte qué carpetas ver, elegí "Unidades compartidas".'
+    Write-Host '     · Pulsa la tecla Windows, escribe "Google Drive" y ábrelo.'
+    Write-Host '     · Entra con tu cuenta de Google.'
+    Write-Host '     · Cuando pregunte qué carpetas ver, elige "Unidades compartidas".'
     Write-Host ''
-    Write-Host '  ¿Algo falló? Mandale estos dos archivos a quien te pasó el instalador:' -ForegroundColor Gray
+    Write-Host '  ¿Algo falló? Mándale estos dos archivos a quien te pasó el instalador:' -ForegroundColor Gray
     Write-Host "     Reporte: $Reporte" -ForegroundColor Gray
     Write-Host "     Log:     $Log" -ForegroundColor Gray
     Write-Host '     (el reporte también quedó copiado en tu Escritorio)' -ForegroundColor Gray
@@ -2053,14 +2047,14 @@ Write-Host ''
 
 if (-not $DryRun -and (ExisteRuta $Reporte)) {
     # OJO: Start-Process NO tiene -LiteralPath. Con él tiraba siempre, el catch
-    # se lo tragaba, y el cierre igual decía 'mirá el reporte que se abrió'.
+    # se lo tragaba, y el cierre igual decía 'mira el reporte que se abrió'.
     try { Start-Process -FilePath $Reporte -ErrorAction Stop }
-    catch { Info "Abrí el reporte a mano: $Reporte" }
+    catch { Info "Abre el reporte a mano: $Reporte" }
 }
 
 Registrar "FIN fallos=$($script:Fallos) avisos=$($script:Avisos)"
 RestaurarConsola
-Read-Host '  Pulsá Enter para cerrar esta ventana'
+Read-Host '  Pulsa Enter para cerrar esta ventana'
 
 # Código de salida real: INSTALAR.bat lo comprueba con %errorlevel%.
 if ($DryRun) { exit 0 }

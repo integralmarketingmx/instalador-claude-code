@@ -141,7 +141,7 @@ rem ============================================================== errores ===
 echo   ================================================================
 echo    ERROR: este equipo no tiene PowerShell disponible.
 echo.
-echo    Avisale a quien te paso el instalador o al area de sistemas: es un componente de Windows y
+echo    Avísale a quien te paso el instalador o al area de sistemas: es un componente de Windows y
 echo    sin el no se puede instalar nada.
 echo   ================================================================
 echo.
@@ -161,7 +161,7 @@ echo      config\carpetas.txt
 echo      config\settings-base.json
 echo.
 echo    Que hacer: descargate la carpeta COMPLETA desde Google Drive
-echo    (no solo este archivo suelto) y volve a intentarlo.
+echo    (no solo este archivo suelto) y vuelve a intentarlo.
 echo.
 echo    Si la bajaste como ZIP: extraela primero con boton derecho ^>
 echo    "Extraer todo". Ejecutar el .bat desde dentro del ZIP no sirve.
@@ -176,7 +176,7 @@ echo    No pude crear la carpeta de trabajo en tu equipo:
 echo      %TRABAJO%
 echo.
 echo    Suele ser una politica de seguridad del equipo o un disco lleno.
-echo    Avisale a quien te paso el instalador o al area de sistemas.
+echo    Avísale a quien te paso el instalador o al area de sistemas.
 echo   ================================================================
 echo.
 pause
@@ -190,9 +190,9 @@ echo    Suele pasar cuando Google Drive esta desconectado o cuando los
 echo    archivos todavia no se terminaron de descargar.
 echo.
 echo    Que hacer:
-echo      1. Abri Google Drive y espera a que termine de sincronizar.
-echo      2. Volve a intentarlo.
-echo      3. Si sigue igual, avisale a quien te paso el instalador y mandale este archivo:
+echo      1. Abre Google Drive y espera a que termine de sincronizar.
+echo      2. Vuelve a intentarlo.
+echo      3. Si sigue igual, avísale a quien te paso el instalador y mándale este archivo:
 echo         %COPIALOG%
 echo   ================================================================
 echo.

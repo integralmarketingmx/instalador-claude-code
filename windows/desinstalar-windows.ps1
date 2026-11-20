@@ -3,7 +3,7 @@
 #  Desinstalador del entorno Claude (Windows)
 #  v2
 #
-#  No ejecutes este archivo directamente: usá DESINSTALAR.bat (doble clic).
+#  No ejecutes este archivo directamente: usa DESINSTALAR.bat (doble clic).
 #
 #  Quita lo que instaló instalar-windows.ps1. NO borra las carpetas de
 #  Documentos ni Google Drive: ahí está el trabajo de la persona.
@@ -137,8 +137,8 @@ Write-Host 'NO se toca:' -ForegroundColor White
 Write-Host '  · tus carpetas y archivos de Documentos'
 Write-Host '  · Google Drive ni nada sincronizado'
 Write-Host ''
-Write-Host 'Al final te voy a preguntar si querés quitar también la configuración'
-Write-Host 'de Claude (ajustes, plugins e historial). Si decís que sí, vas a tener'
+Write-Host 'Al final te voy a preguntar si quieres quitar también la configuración'
+Write-Host 'de Claude (ajustes, plugins e historial). Si dices que sí, vas a tener'
 Write-Host 'que volver a iniciar sesión en Claude Code. No se borra: se guarda una'
 Write-Host 'copia que se puede recuperar.'
 Write-Host ''
@@ -148,7 +148,7 @@ if ($Todo) {
     # propósito, no con un Enter distraído.
     Write-Host '  Modo -Todo: se va a quitar TODO sin preguntar pieza por pieza.' -ForegroundColor Yellow
     Write-Host ''
-    $conf = Read-Host '  Escribí BORRAR (en mayúsculas) y pulsá Enter para confirmar'
+    $conf = Read-Host '  Escribe BORRAR (en mayúsculas) y pulsa Enter para confirmar'
     if ($conf -cne 'BORRAR') {
         Write-Host ''
         Write-Host '  Cancelado. No se quitó nada.' -ForegroundColor White
@@ -157,7 +157,7 @@ if ($Todo) {
         exit 0
     }
 } else {
-    $r = Read-Host '  Pulsá Enter para continuar, o escribí no y Enter para salir'
+    $r = Read-Host '  Pulsa Enter para continuar, o escribe no y Enter para salir'
     if ($r.Trim() -match '^(n|no)$') {
         Write-Host ''
         Write-Host '  Listo, no se quitó nada.' -ForegroundColor White
@@ -200,7 +200,7 @@ if (Hay rtk) {
         Refrescar-Path
         if (Hay rtk) {
             Aviso "rtk sigue respondiendo desde $(RutaDe 'rtk')"
-            Nota 'Quitalo a mano desde esa ruta.'
+            Nota 'Quítalo a mano desde esa ruta.'
         } else { Ok 'rtk eliminado'; $rtkQuitado = $true }
     } else { Info 'rtk: se deja' }
 } else { Info 'rtk no estaba' }
@@ -222,7 +222,7 @@ if ($rtkQuitado -and (ExisteRuta $Ajustes)) {
         }
     } catch {
         Aviso 'No pude limpiar el enganche de rtk en settings.json'
-        Nota  "Revisalo a mano: $Ajustes (quitá el bloque hooks > PreToolUse)"
+        Nota  "Revísalo a mano: $Ajustes (quita el bloque hooks > PreToolUse)"
     }
 }
 
@@ -234,17 +234,17 @@ if (Hay markitdown) {
             Refrescar-Path
             if (Hay markitdown) {
                 Aviso 'markitdown sigue respondiendo'
-                Nota  'Quitalo a mano con: uv tool uninstall markitdown'
+                Nota  'Quítalo a mano con: uv tool uninstall markitdown'
             } else { Ok 'markitdown eliminado' }
         } else {
             Aviso 'No encuentro uv: no puedo desinstalar markitdown automáticamente'
-            Nota  'Instalá uv o borrá a mano la carpeta de la herramienta.'
+            Nota  'Instala uv o borra a mano la carpeta de la herramienta.'
         }
     } else { Info 'markitdown: se deja' }
 } else { Info 'markitdown no estaba' }
 
 # -------------------------------------------------------------- superpowers
-# El estado real del plugin vive acá, no en settings.json.
+# El estado real del plugin vive aquí, no en settings.json.
 $ArchivoPlugins = Join-Path $env:USERPROFILE '.claude\plugins\installed_plugins.json'
 function HaySuperpowers {
     $t = LeerTexto $ArchivoPlugins
@@ -254,11 +254,11 @@ if (HaySuperpowers) {
     if (Preguntar 'el plugin superpowers') {
         if (Hay claude) {
             [void](CorrerNativo 'claude' @('plugin','uninstall','superpowers@claude-plugins-official') 'plugin uninstall')
-            if (HaySuperpowers) { Aviso 'superpowers sigue instalado: quitalo desde Claude Code' }
+            if (HaySuperpowers) { Aviso 'superpowers sigue instalado: quítalo desde Claude Code' }
             else { Ok 'superpowers eliminado' }
         } else {
             Aviso 'No encuentro el comando claude: no puedo quitar el plugin'
-            Nota  'Se quita solo si borrás la configuración de Claude (última pregunta).'
+            Nota  'Se quita solo si borras la configuración de Claude (última pregunta).'
         }
     } else { Info 'superpowers: se deja' }
 } else { Info 'superpowers no estaba' }
@@ -272,11 +272,11 @@ if (HayCaveman) {
     if (Preguntar 'el plugin caveman') {
         if (Hay claude) {
             [void](CorrerNativo 'claude' @('plugin','uninstall','caveman@caveman') 'plugin uninstall caveman')
-            if (HayCaveman) { Aviso 'caveman sigue instalado: quitalo desde Claude Code' }
+            if (HayCaveman) { Aviso 'caveman sigue instalado: quítalo desde Claude Code' }
             else { Ok 'caveman eliminado' }
         } else {
             Aviso 'No encuentro el comando claude: no puedo quitar el plugin'
-            Nota  'Se quita solo si borrás la configuración de Claude (última pregunta).'
+            Nota  'Se quita solo si borras la configuración de Claude (última pregunta).'
         }
     } else { Info 'caveman: se deja' }
 } else { Info 'caveman no estaba' }
@@ -287,11 +287,11 @@ if (ExisteRuta $ManifiestoGsd) {
     if (Preguntar 'GSD Core') {
         if (Hay npx) {
             [void](CorrerNativo 'npx' @('--yes','@opengsd/gsd-core@latest','--claude','--global','--uninstall') 'GSD Core uninstall')
-            if (ExisteRuta $ManifiestoGsd) { Aviso 'GSD Core sigue instalado: quitalo con npx @opengsd/gsd-core@latest --claude --global --uninstall' }
+            if (ExisteRuta $ManifiestoGsd) { Aviso 'GSD Core sigue instalado: quítalo con npx @opengsd/gsd-core@latest --claude --global --uninstall' }
             else { Ok 'GSD Core eliminado' }
         } else {
             Aviso 'No encuentro npx: no puedo quitar GSD Core'
-            Nota  'Se quita solo si borrás la configuración de Claude (última pregunta).'
+            Nota  'Se quita solo si borras la configuración de Claude (última pregunta).'
         }
     } else { Info 'GSD Core: se deja' }
 } else { Info 'GSD Core no estaba' }
@@ -352,7 +352,7 @@ if (Hay claude) {
         Refrescar-Path
         if (Hay claude) {
             Aviso "Claude Code sigue respondiendo desde $(RutaDe 'claude')"
-            Nota  'Quitalo a mano desde esa ruta.'
+            Nota  'Quítalo a mano desde esa ruta.'
         } else {
             Ok 'Claude Code eliminado'
             Nota 'La configuración y el historial siguen en %USERPROFILE%\.claude'
@@ -385,5 +385,5 @@ Write-Host ''
 Write-Host "Log: $Log"
 Write-Host ''
 RestaurarConsola
-Read-Host '  Pulsá Enter para cerrar'
+Read-Host '  Pulsa Enter para cerrar'
 exit 0

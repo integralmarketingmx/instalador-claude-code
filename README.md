@@ -67,9 +67,13 @@ Para cambiar los permisos y plugins de Claude Code, edita `config/settings-base.
 | rtk (reduce los tokens de los comandos de terminal) | | ✓ |
 | Skills de **gstack** | | ✓ |
 
-Configuración que deja puesta: Claude Code no pide permiso para cada acción
-(`bypassPermissions`), salvo para leer secretos (`.env`, `.ssh`, claves
-privadas, `.pem`, `.kdbx`), que quedan bloqueados.
+Configuración que deja puesta: Claude Code acepta las ediciones de archivos y pide
+permiso para ejecutar comandos (`acceptEdits`), y bloquea la lectura de secretos (`.env`, `.ssh`, claves
+privadas, `.pem`, `.kdbx`).
+
+Si quieres que Claude no pida permiso para nada, cambia `defaultMode` a
+`bypassPermissions` en `config/settings-base.json` y agrega
+`"skipDangerousModePermissionPrompt": true`. Hazlo solo en equipos de confianza.
 
 ## Terminal o Claude Desktop: qué funciona dónde
 
@@ -98,7 +102,7 @@ pieza para correr.
 | **GSD Core**: hooks (guardas de lectura/escritura, monitor de contexto) | ✓ | ✓ | Se guardan en `settings.json`, que es compartido. |
 | **GSD Core**: barra de estado (statusline) | ✓ | No documentado | Es una barra de la terminal. La documentación de Desktop no la menciona; no la probamos. |
 | **GSD Core**: `gsd-review`, `gsd-plan-review-convergence` | ✓ | ✓ | Piden revisión a otras IA por línea de comandos (`codex`, `gemini`, `coderabbit`, `opencode`, `qwen`, `cursor-agent`). **El instalador no instala ninguna**: hay que tenerla en el PATH. |
-| **GSD Core**: `gsd-ultraplan-phase` (beta) | ✓ | No probado | Manda el plan a la nube de Claude Code y lo revisás en el navegador. |
+| **GSD Core**: `gsd-ultraplan-phase` (beta) | ✓ | No probado | Manda el plan a la nube de Claude Code y lo revisas en el navegador. |
 | **gstack**: planificación y revisión (`office-hours`, `spec`, `autoplan`, `plan-*`, `review`, `cso`, `health`, `investigate`, `retro`, `ship`, `document-*`, `make-pdf`, `context-save`/`restore`, `learn`, `diagram`, `careful`, `guard`, `freeze`) | ✓ | ✓ | Usan `bash` y `bun`. `ship` y `land-and-deploy` usan `git` y `gh`. |
 | **gstack**: navegador (`browse`, `qa`, `qa-only`, `scrape`, `benchmark`, `canary`, `design-review`, `devex-review`, `land-and-deploy`, `skillify`, `pair-agent`, `setup-browser-cookies`) | ✓ | ✓ | Usan el binario propio de gstack con Chromium (Playwright) desde la shell. No es el panel de navegador de Desktop. |
 | **gstack**: `open-gstack-browser` | ✓ | ✓ | Abre una ventana de Chromium aparte. |
@@ -135,14 +139,14 @@ shell**:
 ⚠️ **Mac:** el instalador agrega `~/.local/bin` al PATH en **`~/.zprofile`**
 (o `~/.bash_profile`). La documentación nombra `~/.zshrc`, y no confirma que
 Desktop lea `~/.zprofile`. Si `node`, `rtk` o `rg` no se encuentran dentro de
-Desktop, agregá esta línea a `~/.zshrc` y reiniciá la app:
+Desktop, agrega esta línea a `~/.zshrc` y reinicia la app:
 
 ```bash
 export PATH="$HOME/.local/bin:$HOME/.bun/bin:$PATH"
 ```
 
-Para probarlo en Desktop: abrí la pestaña Code, pídele que ejecute
-`git status`, y después corré `rtk gain --history` en una terminal. Si el
+Para probarlo en Desktop: abre la pestaña Code, pídele que ejecute
+`git status`, y después corre `rtk gain --history` en una terminal. Si el
 comando figura como `rtk git status`, el hook funcionó.
 
 ### Cómo se validó esto
